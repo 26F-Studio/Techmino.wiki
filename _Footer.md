@@ -1,1 +1,0 @@
-![avatar](images/title.png)
