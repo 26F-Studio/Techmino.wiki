@@ -4,7 +4,7 @@ If you want to make your own voice pack for Techmino, please refer to the guidel
 
 
 
-__You can record multiple files for every single kind of voice. The game will randomly pick one to play during the game. __
+**You can record multiple files for every single kind of voice. The game will randomly pick one to play during the game. **
 
 For voices that are used to combine with other voices, please refer to the description carefully to avoid any unwanted effects. 
 
