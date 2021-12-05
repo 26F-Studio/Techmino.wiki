@@ -56,7 +56,7 @@ The American English respellings were adapted from Merriam-Webster American Engl
 
 | Names of the blocks         | IPA (UK)       | Respellings (US) | Japanese   |
 | --------------------------- | -------------- | ---------------- | ---------- |
-| __Tetrominoes (mandatory)__ |                |                  |            |
+| __Tetrominoes (required)__  |                |                  |            |
 | Z                           | /zɛd/          | \|ˈzē\|          | ゼット     |
 | S                           | /ɛs/           | \|ˈes\|          | エス       |
 | J                           | /dʒeɪ/         | \|ˈjā\|          | ジェー     |
@@ -64,7 +64,7 @@ The American English respellings were adapted from Merriam-Webster American Engl
 | T                           | /tiː/          | \|ˈtē\|          | ティー     |
 | O                           | /əʊ/           | \|ˈō\|           | オー       |
 | I                           | /ʌɪ/           | \|ˈī\|           | アイ       |
-| __五连块和三连块（可选）__  |                |                  |            |
+| __Pento- and Triminoes (optional)__  |                |                  |            |
 | P                           | /piː/          | \|ˈpē\|          | ピー       |
 | Q                           | /kjuː/         | \|ˈkyü\|         | キュー     |
 | F                           | /ɛf/           | \|ˈef\|          | エフ       |
@@ -125,7 +125,7 @@ The following voice files are used for multiple lines clears in the stack mode. 
 | octadecacrash  | /ˈɒktəˌdɛkəkraʃ/  | \|ˈäk-tə-ˌde-kə-krash\|  | オクタデカクラッシュ |
 | nonadecacrash  | /ˈnɒnəˌdɛkəkraʃ/  | \|ˈnä-nə-ˌde-kə-krash\|  | ノナデカクラッシュ   |
 | ultracrash     | /ˈʌltrəkraʃ/      | \|ˈəl-trə-ˌde-kə-krash\| | ウルトラクラッシュ   |
-| Impossicrash   | /ɪmˈpɒsəkraʃ/     | \|ˌim-ˈpä-sə-krash\|     | インポッシクラッシュ |
+| impossicrash   | /ɪmˈpɒsəkraʃ/     | \|ˌim-ˈpä-sə-krash\|     | インポッシクラッシュ |
 
 
 
@@ -138,8 +138,8 @@ There are no fixed answers for the following voices, so you can record them as y
 | Filenames   | Descriptions                                            |
 | ----------- | ------------------------------------------------------- |
 | `test.wav`  | For testing.                                            |
-| `happy.wav` | For ester eggs. Use short laughings for this one.       |
-| `doubt.wav` | For ester eggs. Use something like “hmm?” for this one. |
+| `happy.wav` | For Easter eggs. Use short laughings for this one.       |
+| `doubt.wav` | For Easter eggs. Use something like “hmm?” for this one. |
 
 
 
