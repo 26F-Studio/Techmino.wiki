@@ -80,7 +80,7 @@ Function definition or code block
 ## Reduce spaces: do not add space in these places
 - After comma
 - Around an operator
-- Before a opening parenthesis
+- Before an opening parenthesis
 - After an ending parenthesis
 
 *(Translator's note: here are some examples so that it's more obvious what we are talking about.)*
