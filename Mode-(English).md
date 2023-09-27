@@ -49,9 +49,9 @@ See the table below for specific parameters:
 | **`ims`**          | `true`            | Whether to move in advance                                   |
 | **`FTlock`**       | `true`            | Whether to enable logical frame tracking and force acceleration logic when the screen is less than 60 frames, so as not to slow down the game|
 |                    |                   |                                                              |
-| **`skinSet`**      | [设置]            | Block texture, only the name of the built-in skin can be filled in|
-| **`skin`**         | [设置]            | Block color, a `table` of 25 integers (`1`~`16`)              |
-| **`face`**         | [设置]            | Block orientation, a `table` of 25 integers (`0`~`3`)        |
+| **`skinSet`**      | [set up]            | Block texture, only the name of the built-in skin can be filled in|
+| **`skin`**         | [set up]            | Block color, a `table` of 25 integers (`1`~`16`)              |
+| **`face`**         | [set up]            | Block orientation, a `table` of 25 integers (`0`~`3`)        |
 |                    |                   |                                                              |
 | **`block`**        | `true`            | Whether to display the block                                 |
 | **`ghost`**        | `0.3`             | Ghost block transparency（`0`~`1`）                          |
@@ -80,33 +80,33 @@ See the table below for specific parameters:
 | **`seqData`**      | `{1,2,3,4,5,6,7}` | "packet" data used by sequence mode （The essence is to generate the data for the sequence, which will be passed as a parameter to the sequence generation function called `sequence` above, not necessarily a package） |
 | **`mission`**      | `false`           | A `table` containing tasks, the description is omitted temporarily|
 |                    |                   |                                                              |
-| **`life`**         | `0`               | 生命数（复活次数）                                             |
-| **`garbageSpeed`** | `1`               | 垃圾行释放速度                                               |
-| **`pushSpeed`**    | `3`               | 垃圾行上涨速度                                               |
-| **`noTele`**       | `false`           | 是否禁止10个高级按键                                         |
-| **`visible`**      | `'show'`          | 方块可见性，填写固定的几个字符串                             |
-| **`freshLimit`**   | `1e99`            | 锁延刷新次数限制                                             |
-| **`easyFresh`**    | `true`            | 是否使用简单锁延刷新规则                                     |
-| **`bufferLimit`**  | `1e99`            | 攻击缓冲行数上限                                             |
+| **`life`**         | `0`               | Revive count                                                |
+| **`garbageSpeed`** | `1`               | Garbage receive to release time                             |
+| **`pushSpeed`**    | `3`               | Rising speed of garbage                                     |
+| **`noTele`**       | `false`           | Whether to disable the advanced movement keys               |
+| **`visible`**      | `'show'`          | Block visibility, fill in several fixed strings             |
+| **`freshLimit`**   | `1e99`            | Lock delay refresh limit                                    |
+| **`easyFresh`**    | `true`            | Whether to use standard lock delay refresh rules            |
+| **`bufferLimit`**  | `1e99`            | Maximum number of attack buffer lines                       |
 |                    |                   |                                                              |
-| **`fkey1`**        | `false`           | 按下功能键1后执行的函数                                      |
-| **`fkey2`**        | `false`           | 按下功能键2后执行的函数                                      |
-| **`keyCancel`**    | `{}`              | 包含禁止使用的按键的 ID，例如 `{1,2}` 就是禁止左移和右移     |
-| **`fine`**         | [设置]            | 是否开启非极简提示音                                         |
-| **`fineKill`**     | `false`           | 是否开启非极简即死                                           |
-| **`b2bKill`**      | `false`           | 是否开启断 B2B 即死                                          |
-| **`missionKill`**  | `false`           | 是否开启强制任务                                             |
-| **`noInitSZO`**    | `false`           | 是否禁止 SZO 块开局，如果禁止，开局序列会自动跳过最多连续五个SZO |
+| **`fkey1`**        | `false`           | Function executed after pressing function key 1              |
+| **`fkey2`**        | `false`           | Function executed after pressing function key 2              |
+| **`keyCancel`**    | `{}`              | Contains the ID of disabled keys. For example, `{1,2}` means that left and right movements are disabled|
+| **`fine`**         | [set up]            | Whether to enable non-minimalist prompts                    |
+| **`fineKill`**     | `false`           | Whether to kill player if they make a non-minimalist move   |
+| **`b2bKill`**      | `false`           | Whether to kill player if they lose their B2B               |
+| **`missionKill`**  | `false`           | Whether to kill player if they fail the mission             |
+| **`noInitSZO`**    | `false`           | Whether to disable SZO block opening. If disabled, the opening sequence will automatically skip up to five consecutive SZOs. |
 |                    |                   |                                                              |
-| **`mesDisp`**      | `NULL`            | 需要在玩家侧边栏显示的信息（或函数列表,依次执行,可以显示在任何地方但是强烈不建议脱离玩家框体），输入玩家对象 |
-| **`hook_drop`**    | `NULL`            | 放一块后要执行的函数（或函数列表,依次执行），输入玩家对象      |
-| **`hook_die`**     | `NULL`            | 通常的死亡条件（超高和窒息）时触发（或函数列表,依次执行），输入玩家对象  |
-| **`task`**         | `NULL`            | 每帧会**继续执行**的函数（或函数列表,依次执行,返回`true`会把自身从队列里清除） （初始化时会执行一次，可以用来设置场地等），输入玩家对象，注意：使用协程技术 |
-| **`eventSet`**     | `false`           | 使用预设事件套件名称（字符串），和上面四个套件会叠加，使用时请小心，尽量不要同时指定太多组件 |
+| **`mesDisp`**      | `NULL`            | Information that needs to be displayed in the player sidebar（or a function list, executed sequentially, can be displayed anywhere, but it is strongly not recommended to leave the player frame），and enter the player object |
+| **`hook_drop`**    | `NULL`            | Put the function to be executed after placing a block (or a list of functions, executed in sequence), and enter the player object|
+| **`hook_die`**     | `NULL`            | Triggered when the usual death conditions (super height and suffocation) (or function list, executed in sequence), enter the player object  |
+| **`task`**         | `NULL`            | Each frame will **continue to execute** the function (or function list, executed in sequence, returning `true` will clear itself from the queue) (will be executed once during initialization, and can be used to set the venue, etc.), enter the player object, Note: Use coroutine technology |
+| **`eventSet`**     | `false`           | Use the default event package name (string), which will overlap with the above four packages. Please be careful when using it and try not to specify too many components at the same time. |
 |                    |                   |                                                              |
-| **`bg`**           | `'none'`          | 背景，只能填写内置背景的名字                                 |
-| **`bgm`**          | `'race'`          | 背景音乐名（或者列表随机，例如{‘`race`','`push`'}），只能用内置音乐库的音乐名 |
-| **`allowMod`**     | `true`            | 是否允许mod                                                  |
+| **`bg`**           | `'none'`          | Background, you can only fill in the name of a built-in background|
+| **`bgm`**          | `'race'`          | Background music name (or a random list, such as 'race' or 'push'}), only a song in the built-in music library can be used |
+| **`allowMod`**     | `true`            | Whether to allow modifiers               |
 
 ------
 
@@ -114,7 +114,7 @@ See the table below for specific parameters:
 
 ## 1.3. `load`
 
-**必选**，模式初始化函数，一般创建一个玩家即可，无输入，无输出。
+**Required**, mode initialization function, generally just create a player, no input, no output.
 
 ------
 
@@ -122,9 +122,9 @@ See the table below for specific parameters:
 
 ## 1.4. `score`
 
-可选（不填就没有分数保存和计算），一局打完后要存储的数据。 
+Optional (if not filled in, there will be no score saving or calculation), the data to be stored after a round is played. 
 
-输入玩家对象，输出游戏结束瞬间返回一个包含直接决定该模式成绩的数据 table （会被强制加上`date`标签）。
+Input the player object, output the moment the game ends, and return a data table containing data that directly determines the results of the mode (the "date" tag will be force-added).
 
 ------
 
@@ -132,7 +132,7 @@ See the table below for specific parameters:
 
 ## 1.5. `scoreDisp`
 
-可选（模式不出现在地图上的时候不用写），是把`score()`存起来的table转换为字符串显示出来的函数。 输入一个成绩 table，输出一个字符串。
+Optional (no need to write when the mode does not appear on the map), it is a function that converts the table saved by `score()` into a string and displays it. Input a grade table and output a string.
 
 ------
 
@@ -140,9 +140,9 @@ See the table below for specific parameters:
 
 ## 1.6. `comp`
 
-可选（没有`score`函数的时候不用写），是成绩 table 之间对比并排序的规则。 
+Optional (no need to write when there is no `score` function), it is the comparison and sorting rule between score tables. 
 
-输入两个成绩table，输出[第一个是不是排在第二个前面]的布尔值（可以类比”小于"运算）
+Input two score tables and output a Boolean value of [whether the first is ranked in front of the second] (can be compared to the "less than" operation)
 
 ------
 
@@ -150,11 +150,11 @@ See the table below for specific parameters:
 
 ## 1.7. `getRank`
 
-可选，模式评级函数，是用于评价玩家表现的函数。
+Optional, the mode rating function is a function used to evaluate player performance.
 
-输入玩家对象，输出 `0`~`5`，`0`表示除了记录到排行榜外什么都不做; 
+Input the player object, output `0`~`5`, `0` means do nothing except record to the ranking list; 
 
-1/2/3/4/5 表示 B/A/S/U/X 级，能解锁连接的模式，还会让模式图标在地图上显示不同的颜色。
+1/2/3/4/5 represents ranks B/A/S/U/X, which unlocks the connected mode and also causes the mode icon to display a different color on the map.
 
 ------
 
@@ -162,35 +162,35 @@ See the table below for specific parameters:
 
 
 
-# 2. 示例
+# 2. Example
 
-以下是40行的模式文件内容:
+The following is the content of the "40-line sprint" file:
 
 ```lua
 --sprint_40l.lua
-return{ --返回一个table，你也可以在之前定义一些常量或者函数什么
-	color=COLOR.green,--颜色
-	env={ --模式环境变量
+return{ --Return a table, you can also define some constants or functions before
+	color=COLOR.green,
+	env={ --Mode environment variables
 		drop=60,lock=60,
-		eventSet='checkLine_40',--这个预设eventSet包含了dropPiece和mesDisp，就是40行需要的东西
+		eventSet='checkLine_40',--This default "eventSet" contains "dropPiece" and "mesDisp", which is what is needed for 40 lines
 		bg='bg2',bgm='race',
 	},
-	load=function() --模式加载函数，这里只生成了一个玩家，常用的单人模式可以不写，默认使用这个函数
-		PLY.newPlayer(1) --1是玩家编号，默认用户控制1号玩家
+	load=function() --Mode loading function. Only one player is generated here. The commonly used single-player mode does not need to be written. This function is used by default.
+		PLY.newPlayer(1) --1 is the player number, and the default user controls Player 1
 	end,
-	score=function(P)return{P.stat.time,P.stat.piece}end,--游戏结束时需要保存的本局关键信息
-	scoreDisp=function(D)return STRING.time(D[1]).."   "..D[2].." Pieces"end,--把score返回的数据显示出来的方法
-	comp=function(a,b)return a[1]<b[1]or a[1]==b[1]and a[2]<b[2]end,--按照时间排序，时间一样就看块数
-	getRank=function(P) --计算评级
-		if P.stat.row<40 then return end --你总得打完40行对吧，否则直接return空掉，成绩都不记录
+	score=function(P)return{P.stat.time,P.stat.piece}end,--Key information of this game that needs to be saved at the end of the game
+	scoreDisp=function(D)return STRING.time(D[1]).."   "..D[2].." Pieces"end,--Method to display the data returned by "score"
+	comp=function(a,b)return a[1]<b[1]or a[1]==b[1]and a[2]<b[2]end,--Sort by time, if there's a tie, sort by block count
+	getRank=function(P) --Calculate rating
+		if P.stat.row<40 then return end --You have to complete 40 lines, right? Otherwise, the "return" will be empty and the results will not be recorded.
 		local T=P.stat.time
 		return
-		T<=26 and 5 or --时间小于等于26秒就是X级要求
-		T<=32.6 and 4 or --U级要求
-		T<=52.6 and 3 or --S级要求
-		T<=92.9 and 2 or --A级要求
-		T<=183 and 1 or --B级要求，解锁别的模式的最低标准
-		0 --记录成绩的最低标准
+		T<=26 and 5 or --Time less than or equal to 26 seconds is required for X rank
+		T<=32.6 and 4 or --U rank requirements
+		T<=52.6 and 3 or --S rank requirements
+		T<=92.9 and 2 or --A rank requirements
+		T<=183 and 1 or --B rank requirements，minimum standards for unlocking other modes
+		0 --Minimum standards for recording achievements
 	end,
 }
 ```
