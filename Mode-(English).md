@@ -73,11 +73,11 @@ See the table below for specific parameters:
 | **`nextPos`**      | `false`           | Whether to enable generate preview                           |
 | **`showSpike`**    | `false`           | Whether to enable the spike counter                          |
 |                    |                   |                                                              |
-| **`hideBoard`**    | `false`           | To hide upper/lower halves of the board（"`down`"|"`up`"|"`all`"）|
-| **`flipBoard`**    | `false`           | To flip or rotate the board（"`U-D`"|"`L-R`"|"`180`"）       |
+| **`hideBoard`**    | `false`           | To hide upper/lower halves of the board ("`down`", "`up`", "`all`")|
+| **`flipBoard`**    | `false`           | To flip or rotate the board ("`U-D`", "`L-R`", "`180`")       |
 |                    |                   |                                                              |
 | **`sequence`**     | `bag`             | Sequence mode is a refresh function for the `next` sequence after putting a block, you can use several default functions to represent with strings,<br>you can also write one yourself. Note: use coroutine technology |
-| **`seqData`**      | `{1,2,3,4,5,6,7}` | "packet" data used by sequence mode （The essence is to generate the data for the sequence, which will be passed as a parameter to the sequence generation function called `sequence` above, not necessarily a package） |
+| **`seqData`**      | `{1,2,3,4,5,6,7}` | "packet" data used by sequence mode (The essence is to generate the data for the sequence, which will be passed as a parameter to the sequence generation function called `sequence` above, not necessarily a package) |
 | **`mission`**      | `false`           | A `table` containing tasks, the description is omitted temporarily|
 |                    |                   |                                                              |
 | **`life`**         | `0`               | Revive count                                                |
@@ -98,7 +98,7 @@ See the table below for specific parameters:
 | **`missionKill`**  | `false`           | Whether to kill player if they fail the mission             |
 | **`noInitSZO`**    | `false`           | Whether to disable SZO block opening. If disabled, the opening sequence will automatically skip up to five consecutive SZOs. |
 |                    |                   |                                                              |
-| **`mesDisp`**      | `NULL`            | Information that needs to be displayed in the player sidebar（or a function list, executed sequentially, can be displayed anywhere, but it is strongly not recommended to leave the player frame），and enter the player object |
+| **`mesDisp`**      | `NULL`            | Information that needs to be displayed in the player sidebar (or a function list, executed sequentially, can be displayed anywhere, but it is strongly not recommended to leave the player frame), and enter the player object |
 | **`hook_drop`**    | `NULL`            | Put the function to be executed after placing a block (or a list of functions, executed in sequence), and enter the player object|
 | **`hook_die`**     | `NULL`            | Triggered when the usual death conditions (super height and suffocation) (or function list, executed in sequence), enter the player object  |
 | **`task`**         | `NULL`            | Each frame will **continue to execute** the function (or function list, executed in sequence, returning `true` will clear itself from the queue) (will be executed once during initialization, and can be used to set the venue, etc.), enter the player object, Note: Use coroutine technology |
